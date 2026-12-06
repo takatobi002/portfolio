@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="日本語版シリアスレジャー測定尺度（SLIM-J）短縮版18項目を体験する講義用ワークシート。">
+<title>SLIM-J 体験｜趣味への本気度をはかる</title>
+<style>
+:root{color-scheme:light;--ink:#283b34;--green:#356c58;--soft:#b9c7bd;--line:#d9dfd7;--paper:#f6f5ef;--accent:#c96a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.85}
+main{max-width:780px;margin:auto;padding:48px 22px 64px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--green);font-weight:700;margin:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.4;margin:12px 0}
+h2{font-size:23px;margin:0 0 12px}
+p{margin:0 0 16px}
+.note{font-size:14px;color:#526459}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:28px}
+label.activity{display:block;font-weight:700;margin-bottom:8px}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:1px solid #b8c6bb;border-radius:10px}
+fieldset{border:0;border-top:1px solid var(--line);padding:22px 0 6px;margin:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:12px;float:left;width:100%}
+legend .num{display:inline-block;color:var(--green);font-size:13px;margin-right:8px}
+.scale{clear:both;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.scale label{display:block;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #cdd8cf;background:#f5f8f3;border-radius:8px;font-weight:700;font-size:18px}
+.scale input:checked+span{background:var(--green);border-color:var(--green);color:white}
+.scale input:focus-visible+span{outline:3px solid #8fb5a5;outline-offset:2px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:#526459;margin-top:4px}
+.progress{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:1;display:flex;gap:12px;align-items:center;font-size:14px}
+progress{flex:1;height:10px;accent-color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+button{font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:white;cursor:pointer}
+button.secondary{background:white;color:var(--green)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.error{color:#a32b20}
+.score{font-size:56px;font-weight:800;line-height:1.2;margin:8px 0}
+.score small{font-size:20px;color:#526459;font-weight:600}
+.position{font-size:19px;font-weight:700}
+svg{width:100%;height:auto;display:block;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e3e7e1;vertical-align:middle}
+th{white-space:nowrap}td:nth-child(2),td:nth-child(3){text-align:center}
+td.bars{width:38%}
+.bar{display:block;height:10px;border-radius:5px;background:var(--green);margin:3px 0}
+.bar.norm{background:var(--soft)}
+.legend{font-size:13px;color:#526459}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:5px;margin:0 4px 0 10px;vertical-align:middle}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:700;color:var(--green)}
+footer{margin-top:40px;font-size:13px;color:#526459}
+@media (max-width:520px){.scale span{min-height:42px;font-size:16px}.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">LECTURE WORKSHEET</p>
+<h1>あなたの趣味への「本気度」をはかる</h1>
+<p>日本語版シリアスレジャー測定尺度（SLIM-J）の短縮版18項目を体験します。いちばん打ち込んでいる活動を1つ思い浮かべて答えてください。正解・不正解はありません。</p>
+<p class="note">全18問・約3分｜名前の入力は不要です。回答は、最後に同意して送信した場合だけ保存されます。</p>
+</header>
+<noscript><p class="error">このワークシートにはJavaScriptが必要です。</p></noscript>
+<form id="sheet" class="card" novalidate>
+<label class="activity" for="activity">いちばん打ち込んでいる活動（趣味・余暇活動）</label>
+<input type="text" id="activity" maxlength="40" autocomplete="off" placeholder="例：テニス、ピアノ、写真撮影、ゲーム" required>
+<p class="note">入力した活動名が質問文に入ります（40字まで）。人名など、個人がわかる言葉は書かないでください。</p>
+<div class="progress"><span id="count" role="status">0 / 18 問 回答済み</span><progress id="progress" value="0" max="18" aria-label="回答の進捗"></progress></div>
+<div id="questions"></div>
+<p id="form-error" class="error" role="alert"></p>
+<div class="actions"><button type="submit">結果を見る</button></div>
+</form>
+<section id="result" class="card" hidden tabindex="-1" aria-labelledby="result-title">
+<p class="eyebrow">YOUR RESULT</p>
+<h2 id="result-title">あなたの結果</h2>
+<p id="result-activity"></p>
+<p class="score"><output id="total"></output><small> / 126 点</small></p>
+<p class="position" id="position"></p>
+<p class="note" id="norm-note"></p>
+<svg id="hist" viewBox="0 0 640 230" role="img" aria-labelledby="hist-title"><title id="hist-title">全国調査の合計点の分布とあなたの位置</title></svg>
+<h2>項目ごとの回答</h2>
+<p class="legend"><i style="background:var(--green)"></i>あなた<i style="background:var(--soft)"></i>全国調査の平均</p>
+<table><thead><tr><th>項目</th><th>あなた</th><th>平均</th><th class="bars">比較</th></tr></thead><tbody id="items"></tbody></table>
+<p style="margin-top:20px"><strong>振り返ってみよう：</strong>平均より高い項目・低い項目はどれですか。その活動は、あなたにとって「仕事」や「勉強」とどう違いますか。</p>
+<details><summary>この尺度について・出典</summary>
+<p>シリアスレジャー（serious leisure）は、社会学者ステビンスが提唱した概念で、技能や知識の習得、継続的な努力、仲間との独自の文化などを伴う「本気の余暇」を指します。SLIM（Serious Leisure Inventory and Measure）はその特性を18の次元で測る尺度で、SLIM-Jはその日本語版です。</p>
+<p>このワークシートでは、18の次元から1項目ずつ選んだ短縮版を、本調査と同じ7件法（1＝全く当てはまらない〜7＝非常によく当てはまる）で使っています。合計点は18〜126点です。</p>
+<p>全国調査の値は、Web調査パネルの成人が「最ものめり込んでいる活動」について回答した本調査（有効回答962件）から、同じ18項目を集計した参考値です。授業の受講者とは集団が異なるため、順位は目安として見てください。</p>
+<p>出典：阿部太一・森田泰暢・矢野航平（2025）「言語的妥当性のある日本語版シリアスレジャー測定尺度の翻訳」Jxiv. <a href="https://jxiv.jst.go.jp/index.php/jxiv/preprint/view/1176" target="_blank" rel="noopener noreferrer">https://jxiv.jst.go.jp/index.php/jxiv/preprint/view/1176</a></p>
+</details>
+<section id="submission" aria-labelledby="submission-title" style="margin-top:28px;border-top:1px solid var(--line);padding-top:20px">
+<h2 id="submission-title">授業の統計に協力する（任意）</h2>
+<p class="note">18項目の回答・合計点・活動名と、授業回・送信日時を匿名で保存します。担当教員のみが確認し、授業内の統計・振り返りと研究のための集計に使用します。送信しなくても、成績には影響しません。</p>
+<p class="note" id="cohort-label"></p>
+<label><input type="checkbox" id="consent"> この説明に同意し、回答を匿名で送信します。</label>
+<div hidden aria-hidden="true"><label>この欄は空欄のままにしてください<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="actions"><button id="send" type="button" disabled>同意して回答を送信する</button></div>
+<p id="send-status" role="status" aria-live="polite"></p>
+</section>
+<div class="actions"><button id="edit" type="button" class="secondary">回答を見直す</button><button id="reset" type="button" class="secondary">回答を消して最初に戻る</button></div>
+</section>
+<footer>講義での自己理解のためのワークシートです。心理的な診断や、能力・人柄の評価ではありません。</footer>
+</main>
+<script>
+'use strict';
+const DATA = {"items":[{"id":"SLIM-01","text":"_____で障害や困難に直面しても、それを克服するまで粘り強く取り組み続ける。","factor":"Perseverance","norm":4.0},{"id":"SLIM-05","text":"_____での技能を向上させるために、多大な努力を払っている。","factor":"Effort","norm":3.6},{"id":"SLIM-11","text":"_____において、自分が進歩してきたと感じている。","factor":"Career Progress","norm":4.27},{"id":"SLIM-15","text":"_____の中で、自分の関わり方を大きく形作った決定的な瞬間がある。","factor":"Career Contingencies","norm":3.73},{"id":"SLIM-19","text":"_____に関わることで、自分の人生はより豊かになった。","factor":"Personal Enrichment","norm":5.11},{"id":"SLIM-21","text":"_____のとき、自分の才能を最大限に発揮している。","factor":"Self-Actualization","norm":3.82},{"id":"SLIM-26","text":"_____は、自分の技術や能力を披露する手段である。","factor":"Self-Expression (Abilities)","norm":3.43},{"id":"SLIM-30","text":"_____を通じて、自分の個性が表現されている。","factor":"Self-Expression (Individuality)","norm":4.04},{"id":"SLIM-34","text":"_____を始めてから、自分自身に対するイメージが良くなった。","factor":"Self-Image","norm":3.97},{"id":"SLIM-37","text":"_____は自分に深い満足感をもたらす。","factor":"Self-Gratification (Satisfaction)","norm":5.26},{"id":"SLIM-42","text":"_____は自分にとって楽しいものである。","factor":"Self-Gratification (Enjoyment)","norm":5.64},{"id":"SLIM-48","text":"_____は自分を元気づけてくれる。","factor":"Re-creation","norm":5.25},{"id":"SLIM-51","text":"_____における自分の技術や能力の結果として、お金を受け取ったことがある。","factor":"Financial Return","norm":2.36},{"id":"SLIM-54","text":"_____に熱心な人々との交流を楽しんでいる。","factor":"Group Attraction","norm":3.35},{"id":"SLIM-59","text":"自分の_____グループが何かを達成する手助けをすることで、自分の重要性を感じられる。","factor":"Group Accomplishment","norm":3.22},{"id":"SLIM-63","text":"自分の_____グループの結束を確かなものにすることに価値を見出している。","factor":"Group Maintenance","norm":3.19},{"id":"SLIM-65","text":"自分は_____に熱心な仲間と多くの思いを共有している。","factor":"Unique Ethos","norm":3.4},{"id":"SLIM-69","text":"自分を知る人は、_____が自分という人間の一部であることを理解している。","factor":"Identity","norm":3.9}],"norm":{"n":962,"mean":71.54,"sd":21.6,"min":18,"counts":[2,1,2,3,1,1,3,6,3,3,2,3,8,5,2,4,7,4,1,4,5,4,5,4,8,5,2,10,7,8,12,9,11,8,8,11,12,14,16,17,17,14,12,17,15,13,20,17,20,11,15,15,22,28,34,16,26,18,16,16,11,18,10,20,14,18,16,13,15,13,17,8,12,8,11,7,9,8,13,6,6,7,8,6,7,9,4,3,5,4,5,3,3,3,1,2,3,3,3,6,5,3,2,1,1,1,2,1,5]}};
+const form = document.getElementById('sheet');
+const qBox = document.getElementById('questions');
+const activityInput = document.getElementById('activity');
+const result = document.getElementById('result');
+const ITEMS = DATA.items;
+// Build questions
+ITEMS.forEach((item, i) => {
+  const fs = document.createElement('fieldset');
+  const lg = document.createElement('legend');
+  const num = document.createElement('span'); num.className = 'num'; num.textContent = String(i + 1).padStart(2, '0');
+  const text = document.createElement('span'); text.className = 'qtext'; text.dataset.template = item.text;
+  lg.append(num, text); fs.append(lg);
+  const scale = document.createElement('div'); scale.className = 'scale';
+  for (let v = 1; v <= 7; v++) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio'; input.name = item.id; input.value = String(v);
+    input.setAttribute('aria-label', v + (v === 1 ? '（全く当てはまらない）' : v === 7 ? '（非常によく当てはまる）' : ''));
+    const span = document.createElement('span'); span.textContent = v;
+    label.append(input, span); scale.append(label);
+  }
+  const ends = document.createElement('div'); ends.className = 'ends';
+  ends.innerHTML = '<span>全く当てはまらない</span><span>非常によく当てはまる</span>';
+  fs.append(scale, ends); qBox.append(fs);
+});
+function activityName() { return activityInput.value.normalize('NFC').trim(); }
+function renderQuestions() {
+  const name = activityName() || 'その活動';
+  document.querySelectorAll('.qtext').forEach(el => { el.textContent = el.dataset.template.replaceAll('_____', '「' + name + '」'); });
+}
+activityInput.addEventListener('input', renderQuestions);
+function answers() {
+  const out = {};
+  for (const item of ITEMS) { const c = form.querySelector('input[name="' + item.id + '"]:checked'); if (c) out[item.id] = Number(c.value); }
+  return out;
+}
+function updateProgress() {
+  const n = Object.keys(answers()).length;
+  document.getElementById('count').textContent = n + ' / 18 問 回答済み';
+  document.getElementById('progress').value = n;
+}
+form.addEventListener('change', updateProgress);
+// Norm helpers
+const counts = DATA.norm.counts, N = DATA.norm.n;
+function percentBelow(score) {
+  let below = 0;
+  for (let s = 18; s < score; s++) below += counts[s - 18];
+  return (below + counts[score - 18] / 2) / N * 100;
+}
+function drawHistogram(score) {
+  const svg = document.getElementById('hist');
+  svg.replaceChildren();
+  const ns = 'http://www.w3.org/2000/svg';
+  const bins = Array(12).fill(0);
+  counts.forEach((c, i) => { bins[Math.min(11, Math.floor(i / 9))] += c; });
+  const userBin = Math.min(11, Math.floor((score - 18) / 9));
+  const max = Math.max(...bins), left = 40, w = 580, h = 170, top = 14, bw = w / 12;
+  const mk = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; svg.append(e); return e; };
+  bins.forEach((c, i) => {
+    const bh = max ? c / max * h : 0;
+    mk('rect', { x: left + i * bw + 3, y: top + h - bh, width: bw - 6, height: bh, rx: 3, fill: i === userBin ? '#c96a3b' : '#b9c7bd' });
+    if (i % 2 === 0) mk('text', { x: left + i * bw + bw / 2, y: top + h + 18, 'text-anchor': 'middle', 'font-size': 11, fill: '#526459' }, String(18 + i * 9));
+  });
+  mk('text', { x: left + 12 * bw, y: top + h + 18, 'text-anchor': 'end', 'font-size': 11, fill: '#526459' }, '126');
+  mk('line', { x1: left, x2: left + w, y1: top + h, y2: top + h, stroke: '#8a9a8f' });
+  const x = left + (score - 18) / 108 * w;
+  mk('line', { x1: x, x2: x, y1: top - 4, y2: top + h, stroke: '#283b34', 'stroke-width': 2, 'stroke-dasharray': '4 3' });
+  mk('text', { x: Math.min(Math.max(x, left + 30), left + w - 30), y: top + h + 40, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#283b34' }, 'あなた：' + score + '点');
+  mk('text', { x: 4, y: top + 10, 'font-size': 11, fill: '#526459' }, '人数');
+}
+let submissionPayload = null, submissionId = crypto.randomUUID(), submitted = false, pending = false;
+function showResult() {
+  const a = answers(), name = activityName();
+  const total = Object.values(a).reduce((x, y) => x + y, 0);
+  document.getElementById('total').textContent = total;
+  document.getElementById('result-activity').textContent = '活動：' + name;
+  const below = percentBelow(total), top = Math.max(1, Math.round(100 - below));
+  document.getElementById('position').textContent = '全国調査の回答者の中で、上位 約' + top + '% の位置です。';
+  document.getElementById('norm-note').textContent = '比較：本調査（有効回答' + N + '件）の同じ18項目の合計点。平均 ' + DATA.norm.mean.toFixed(1) + ' 点、標準偏差 ' + DATA.norm.sd.toFixed(1) + ' 点。';
+  drawHistogram(total);
+  const tbody = document.getElementById('items'); tbody.replaceChildren();
+  ITEMS.forEach(item => {
+    const tr = document.createElement('tr');
+    const t = document.createElement('td');
+    t.textContent = item.text.replaceAll('_____', '「' + name + '」');
+    const f = document.createElement('div'); f.className = 'note'; f.textContent = item.factor; t.append(f);
+    const you = document.createElement('td'); you.textContent = a[item.id];
+    const avg = document.createElement('td'); avg.textContent = item.norm.toFixed(1);
+    const bars = document.createElement('td'); bars.className = 'bars';
+    const b1 = document.createElement('span'); b1.className = 'bar'; b1.style.width = (a[item.id] / 7 * 100) + '%';
+    const b2 = document.createElement('span'); b2.className = 'bar norm'; b2.style.width = (item.norm / 7 * 100) + '%';
+    bars.append(b1, b2); tr.append(t, you, avg, bars); tbody.append(tr);
+  });
+  form.hidden = true; result.hidden = false; result.focus(); window.scrollTo({ top: 0 });
+  updateSend();
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const err = document.getElementById('form-error');
+  if (!activityName()) { err.textContent = '活動名を入力してください。'; activityInput.focus(); return; }
+  if ([...activityName()].length > 40) { err.textContent = '活動名は40字以内で入力してください。'; activityInput.focus(); return; }
+  const missing = ITEMS.findIndex(item => !form.querySelector('input[name="' + item.id + '"]:checked'));
+  if (missing >= 0) { err.textContent = (missing + 1) + '問目が未回答です。全18問に回答してください。'; form.querySelector('input[name="' + ITEMS[missing].id + '"]').focus(); return; }
+  err.textContent = '';
+  // Answers changed after a successful send become a new submission.
+  const current = JSON.stringify({ a: answers(), n: activityName() });
+  if (submissionPayload && JSON.stringify({ a: submissionPayload.answers, n: submissionPayload.activity }) !== current) {
+    submissionPayload = null; submissionId = crypto.randomUUID(); submitted = false;
+    consent.checked = false; consent.disabled = false; sendStatus.textContent = '';
+  }
+  showResult();
+});
+document.getElementById('edit').addEventListener('click', () => { result.hidden = true; form.hidden = false; activityInput.focus(); });
+document.getElementById('reset').addEventListener('click', () => {
+  form.reset(); renderQuestions(); updateProgress();
+  submissionPayload = null; submissionId = crypto.randomUUID(); submitted = false;
+  consent.checked = false; consent.disabled = false; sendStatus.textContent = ''; document.getElementById('edit').hidden = false;
+  result.hidden = true; form.hidden = false; activityInput.focus(); window.scrollTo({ top: 0 });
+});
+// Submission
+const params = new URLSearchParams(location.search);
+const requested = params.get('cohort');
+const cohort = requested && /^[a-zA-Z0-9_-]{1,64}$/.test(requested) ? requested : 'slim-j-2026';
+document.getElementById('cohort-label').textContent = '授業回：' + cohort;
+const consent = document.getElementById('consent');
+const sendButton = document.getElementById('send');
+const sendStatus = document.getElementById('send-status');
+function updateSend() { sendButton.disabled = submitted || pending || !consent.checked; }
+consent.addEventListener('change', updateSend);
+sendButton.addEventListener('click', async () => {
+  if (sendButton.disabled) return;
+  if (!submissionPayload) submissionPayload = { id: submissionId, cohort, consent: true, website: document.getElementById('website').value, activity: activityName(), answers: answers() };
+  pending = true; updateSend();
+  document.getElementById('reset').disabled = true; document.getElementById('edit').disabled = true;
+  sendStatus.textContent = '送信しています…';
+  try {
+    const r = await fetch('/api/slim-j', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(submissionPayload) });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok || !body.ok) throw new Error(body.error || 'send failed');
+    submitted = true; consent.disabled = true; document.getElementById('edit').hidden = true;
+    sendStatus.textContent = '送信しました。ご協力ありがとうございます。';
+  } catch {
+    sendStatus.textContent = '送信完了を確認できませんでした。通信状況を確認して、もう一度送信してください。再送しても重複して保存されません。';
+  } finally {
+    pending = false; updateSend();
+    document.getElementById('reset').disabled = false; document.getElementById('edit').disabled = false;
+  }
+});
+form.reset(); renderQuestions(); updateProgress();
+</script>
+</body>
+</html>

@@ -1,5 +1,8 @@
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { adminPage } from './admin.js';
+import { slimAdminPage } from './slim-admin.js';
+import { validateSlim, slimInsertSql, slimStats, slimColumns, slimItems, csvCell } from './slim.js';
+export { validateSlim };
 
 const fields = ['support', 'freedom', 'donation', 'government', 'business'];
 const privateHeaders = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'X-Content-Type-Options': 'nosniff' };
@@ -58,9 +61,26 @@ export default {
         await env.DB.prepare(`INSERT INTO life_responses (id,cohort,life_evaluation,support,freedom,donation,government,business) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`).bind(...values).run();
         return json({ok:true});
       }
+      if (url.pathname === '/api/slim-j') {
+        if (request.method !== 'POST') return json({error:'Method not allowed'}, 405);
+        if (request.headers.get('Origin') !== url.origin) return json({error:'送信元を確認できません。'},403);
+        const rate = await env.SUBMIT_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' });
+        if (!rate.success) return json({error:'送信が集中しています。1分ほど待ってから再送してください。'},429);
+        let values;
+        try { values = validateSlim(await readSmallJson(request)); }
+        catch { return json({error:'回答内容を確認してください。全18項目への回答が必要です。'},400); }
+        await env.DB.prepare(slimInsertSql).bind(...values).run();
+        return json({ok:true});
+      }
       if (url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname.startsWith('/api/admin/')) {
         if (!authorized(request, env)) return new Response('先生用の集計画面です。', { status:401, headers:{...privateHeaders,'WWW-Authenticate':'Basic realm="Teacher statistics", charset="UTF-8"'} });
         if (request.method !== 'GET') return json({error:'Method not allowed'},405);
+        const adminHtml = {headers:{...privateHeaders,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}};
+        if (url.pathname === '/admin/slim-j' || url.pathname === '/admin/slim-j/') return new Response(slimAdminPage, adminHtml);
+        if (url.pathname === '/api/admin/slim-j/cohorts') {
+          const {results} = await env.DB.prepare('SELECT cohort, COUNT(*) AS count FROM slim_j_responses GROUP BY cohort ORDER BY cohort DESC').all();
+          return json(results);
+        }
         if (url.pathname === '/admin' || url.pathname === '/admin/') return new Response(adminPage, {headers:{...privateHeaders,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
         const cohort = url.searchParams.get('cohort');
         if (url.pathname === '/api/admin/cohorts') {
@@ -68,6 +88,16 @@ export default {
           return json(results);
         }
         if (!cohort || !/^[a-zA-Z0-9_-]{1,64}$/.test(cohort)) return json({error:'授業回を選んでください。'},400);
+        if (url.pathname === '/api/admin/slim-j/stats') {
+          const {results} = await env.DB.prepare(`SELECT activity,total,${slimColumns.join(',')} FROM slim_j_responses WHERE cohort=?`).bind(cohort).all();
+          return json(slimStats(results));
+        }
+        if (url.pathname === '/api/admin/slim-j/export.csv') {
+          const {results} = await env.DB.prepare(`SELECT submitted_at,cohort,activity,total,${slimColumns.join(',')} FROM slim_j_responses WHERE cohort=? ORDER BY submitted_at`).bind(cohort).all();
+          const keys=['submitted_at','cohort','activity','total',...slimColumns];
+          const header=['回答日時（UTC）','授業回','活動名','合計点',...slimItems.map(([,id])=>id)];
+          return new Response('\uFEFF'+[header,...results.map(r=>keys.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\r\n'),{headers:{...privateHeaders,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="slim-j.csv"'}});
+        }
         if (url.pathname === '/api/admin/stats') {
           const {results: rows} = await env.DB.prepare('SELECT life_evaluation,support,freedom,donation,government,business FROM life_responses WHERE cohort=?').bind(cohort).all();
           const scores=rows.map(r=>r.life_evaluation).filter(v=>v!==null).sort((a,b)=>a-b), n=scores.length;

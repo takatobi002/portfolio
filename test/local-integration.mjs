@@ -4,8 +4,8 @@ import {readFile} from 'node:fs/promises';
 const base='http://127.0.0.1:8787';
 const secret=(await readFile(new URL('../.dev.vars',import.meta.url),'utf8')).match(/^ADMIN_PASSWORD=(.+)$/m)[1];
 const authorization='Basic '+btoa('teacher:'+secret);
-for(const path of ['/','/life-evaluation/','/regulatory-focus/','/projects/','/publications/','/contact/']) assert.equal((await fetch(base+path)).status,200,path);
-for(const path of ['/admin','/api/admin/cohorts','/api/admin/export.csv?cohort=integration']) assert.equal((await fetch(base+path)).status,401,path);
+for(const path of ['/','/life-evaluation/','/regulatory-focus/','/slim-j/','/projects/','/publications/','/contact/']) assert.equal((await fetch(base+path)).status,200,path);
+for(const path of ['/admin','/api/admin/cohorts','/api/admin/export.csv?cohort=integration','/admin/slim-j/','/api/admin/slim-j/stats?cohort=integration']) assert.equal((await fetch(base+path)).status,401,path);
 const cohort='integration-'+crypto.randomUUID();
 const payload={id:crypto.randomUUID(),cohort,consent:true,life_evaluation:0,support:'はい',freedom:'満足',donation:null,government:'回答しない',business:'いいえ'};
 const post=body=>fetch(base+'/api/life-evaluation',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify(body)});
@@ -20,3 +20,17 @@ assert.equal(stats.total,3);assert.equal(stats.n,2);assert.equal(stats.mean,5);a
 const csv=await (await get('/api/admin/export.csv?cohort='+cohort)).text();assert.equal(csv.split('\r\n').length,4);
 const admin=await get('/admin');assert.equal(admin.headers.get('cache-control'),'no-store');assert.match(await admin.text(),/先生用集計/);
 console.log('PASS: all site routes; private admin; local D1 save and retry deduplication; zero, missing data, mean, median, distribution and CSV');
+
+const slimIds=['SLIM-01','SLIM-05','SLIM-11','SLIM-15','SLIM-19','SLIM-21','SLIM-26','SLIM-30','SLIM-34','SLIM-37','SLIM-42','SLIM-48','SLIM-51','SLIM-54','SLIM-59','SLIM-63','SLIM-65','SLIM-69'];
+const slim=(v,activity)=>({id:crypto.randomUUID(),cohort,consent:true,activity,answers:Object.fromEntries(slimIds.map(id=>[id,v]))});
+const postSlim=body=>fetch(base+'/api/slim-j',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify(body)});
+const s1=slim(1,'=テニス');
+assert.equal((await postSlim(s1)).status,200);
+assert.equal((await postSlim(s1)).status,200);
+assert.equal((await postSlim(slim(7,'テニス'))).status,200);
+assert.equal((await postSlim(slim(8,'テニス'))).status,400);
+const slimStats=await (await get('/api/admin/slim-j/stats?cohort='+cohort)).json();
+assert.equal(slimStats.n,2);assert.equal(slimStats.mean,72);assert.equal(slimStats.histogram[0],1);assert.equal(slimStats.histogram[11],1);
+const slimCsv=await (await get('/api/admin/slim-j/export.csv?cohort='+cohort)).text();assert.equal(slimCsv.split('\r\n').length,3);assert.match(slimCsv,/"'=テニス"/);
+assert.match(await (await get('/admin/slim-j/')).text(),/SLIM-J/);
+console.log('PASS: SLIM-J save, retry deduplication, validation, statistics, CSV formula guard');

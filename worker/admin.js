@@ -1,5 +1,6 @@
 export const adminPage = `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人生のはしご｜先生用集計</title><style>
 body{font-family:system-ui,sans-serif;background:#f6f5ef;color:#283b34;line-height:1.8;margin:0}main{max-width:900px;padding:32px 20px;margin:auto}section{background:white;border:1px solid #d9dfd7;border-radius:14px;padding:22px;margin:20px 0}h1{font-size:28px}h2{font-size:21px}select,button,a{font:inherit}select{padding:10px;max-width:100%}a{color:#356c58}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}.bar{height:16px;background:#356c58;display:inline-block;vertical-align:middle}small{color:#526459}.metrics{display:flex;flex-wrap:wrap;gap:24px}.metric strong{font-size:30px;display:block}#error{color:#a32b20}button{padding:8px 14px;margin:8px;cursor:pointer}</style><main>
+<nav><a href="/admin/slim-j/">SLIM-Jの集計へ</a></nav>
 <h1>人生のはしご｜先生用集計</h1><p>この画面とCSVは教員専用です。名前・学籍番号・メールアドレスは収集していません。</p>
 <label>授業回 <select id="cohort"></select></label><button id="refresh">更新する</button> <a id="download" hidden>回答をCSVで保存</a><p id="error" role="status"></p><div id="content"></div>
 <small>未回答・回答しないは平均値と有効回答割合から除外します。授業内の回答者の集計で、国や学生全体を代表する統計ではありません。回答項目間の差は因果関係を示しません。</small></main>
