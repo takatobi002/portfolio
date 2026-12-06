@@ -55,7 +55,7 @@ Pages deployment: https://chitabea-web.pages.dev. The custom domain `www.chitabe
 
 - Participant URL: `/slim-j/?cohort=2027-04-10` (same cohort rules; missing cohort defaults to `slim-j-2026`).
 - Teacher URL: `/admin/slim-j/` (same Basic authentication). Shows count, mean/median/SD, score distribution, item means against the main-survey reference values, activity names and CSV export.
-- 18-item short form, one item per SLIM dimension, 7-point scale (1–7) as in the SLIM-J main survey; totals 18–126. The server recomputes the total and requires all 18 answers.
+- 18-item short form (factor names and reference values from Abe & Morita 2026, Journal of Leisure and Tourism 13), one item per SLIM dimension, 7-point scale (1–7) as in the SLIM-J main survey; totals 18–126. The server recomputes the total and requires all 18 answers.
 - Reference distribution embedded in the page is aggregate only: main survey after the notebook's exclusions (straight-liners and non-leisure free-text answers), n=962, mean 71.54, SD 21.60. No raw survey data is in this repository.
 - Submission is optional with explicit consent. Stored: cohort, timestamp, activity name (free text, max 40 chars), total and 18 answers. CSV export prefixes formula-like cells with `'`.
 - The earlier Render app (slim-j-web-app.onrender.com) used a 5-point scale; its Google Sheet responses are not comparable with this worksheet.

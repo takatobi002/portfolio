@@ -3,7 +3,7 @@ body{font-family:system-ui,sans-serif;background:#f6f5ef;color:#283b34;line-heig
 <nav><a href="/admin/">人生のはしごの集計へ</a></nav>
 <h1>SLIM-J（短縮版18項目）｜先生用集計</h1><p>この画面とCSVは教員専用です。名前・学籍番号・メールアドレスは収集していません。活動名は回答者の自由記述です。</p>
 <label>授業回 <select id="cohort"></select></label><button id="refresh">更新する</button> <a id="download" hidden>回答をCSVで保存</a><p id="error" role="status"></p><div id="content"></div>
-<small>合計点は18〜126点（7件法×18項目）。全国調査の値は本調査（n=962、Web調査パネル）の参考値で、授業の回答者と母集団は異なります。</small></main>
+<small>合計点は18〜126点（7件法×18項目）。全国調査の値は阿部・森田（2026）の本調査（n=962、Web調査パネル20〜79歳）の参考値で、授業の回答者と母集団は異なります。</small></main>
 <script>
 const norm={mean:71.54,sd:21.6,items:{"SLIM-01":4.0,"SLIM-05":3.6,"SLIM-11":4.27,"SLIM-15":3.73,"SLIM-19":5.11,"SLIM-21":3.82,"SLIM-26":3.43,"SLIM-30":4.04,"SLIM-34":3.97,"SLIM-37":5.26,"SLIM-42":5.64,"SLIM-48":5.25,"SLIM-51":2.36,"SLIM-54":3.35,"SLIM-59":3.22,"SLIM-63":3.19,"SLIM-65":3.4,"SLIM-69":3.9}};
 const el=id=>document.getElementById(id), fixed=n=>n===null?'—':n.toFixed(2);
